@@ -1,0 +1,24 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+
+    public function up(): void
+    {
+        Schema::create('kewajiban', function (Blueprint $table) {
+            $table->string('kode')->primary();
+            $table->string('nama');
+            $table->enum('kategori', ['Kewajiban Jangka Pendek', 'Kewajiban Jangka Panjang']);
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('kewajiban');
+    }
+};

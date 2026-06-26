@@ -15,9 +15,6 @@ use Inertia\Response;
 
 class ProfileController extends Controller
 {
-    /**
-     * Display the user's profile form.
-     */
     public function edit(Request $request): Response
     {
         return Inertia::render('Profile/Edit', [
@@ -26,16 +23,12 @@ class ProfileController extends Controller
         ]);
     }
 
-    /**
-     * Update the user's profile information.
-     */
     public function update(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            // 'current_password' => ['required', 'current_password'],
             'password' => ['required', 'string', 'min:5'],
         ]);
-        // dd($request->all());
+
         $request->user()->update([
             'password' => bcrypt($request->password),
         ]);
@@ -46,9 +39,6 @@ class ProfileController extends Controller
             ->setStatusCode(303);
     }
 
-    /**
-     * Delete the user's account.
-     */
     public function destroy(Request $request): RedirectResponse
     {
         $request->validate([

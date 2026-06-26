@@ -122,6 +122,9 @@ class DataBulananKoperasiSeeder extends Seeder
       3 => 4344,
       4 => 2468129491,
       5 => 9060821973,
+      6 => 30177515,
+      7 => 39854773,
+      8 => 240325,
     ];
 
     $koperasiIds = [1, 2, 3];

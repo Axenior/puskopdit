@@ -7,39 +7,47 @@ use App\Models\DataBulananKoperasi;
 
 class PearlsDataBuilderService
 {
-  public function build(int $koperasiId, int $periodeId, ?int $periodeIdLalu = null): array
+  // Ubah return type menjadi nullable array (?array)
+  public function build(int $koperasiId, int $periodeId, ?int $periodeIdLalu = null): ?array
   {
     if ($periodeIdLalu === null) {
       $periodeIdLalu = $periodeId - 12;
     }
 
-    // Ambil data tahun ini
-    $dataThisYear = $this->fromNeraca($koperasiId, $periodeId) +
-      $this->fromDataBulanan($koperasiId, $periodeId);
+    // 1. Ambil data mentah terpisah
+    $neracaData = $this->fromNeraca($koperasiId, $periodeId);
+    $bulananData = $this->fromDataBulanan($koperasiId, $periodeId);
 
-    // Ambil data tahun lalu
+    // 2. CEK KETERSEDIAAN DATA
+    // Jika Neraca ATAU Data Bulanan kosong, anggap data periode ini belum siap/input.
+    // Maka kembalikan NULL.
+    if ($neracaData === null || $bulananData === null) {
+      return null;
+    }
+
+    // Gabungkan jika data ada
+    $dataThisYear = $neracaData + $bulananData;
+
+    // Ambil data tahun lalu (ini opsional, jika tidak ada tetap lanjut tapi nilai 0)
     $dataLastYear = [];
     if ($periodeIdLalu > 0) {
-      $dataLastYear = $this->fromNeraca($koperasiId, $periodeIdLalu) +
-        $this->fromDataBulanan($koperasiId, $periodeIdLalu);
-      // dd($dataLastYear);
-      // Tambahkan suffix _lalu
-      foreach ($dataLastYear as $key => $value) {
+      $neracaLalu = $this->fromNeraca($koperasiId, $periodeIdLalu);
+      $bulananLalu = $this->fromDataBulanan($koperasiId, $periodeIdLalu);
+
+      // Pastikan data tahun lalu juga valid (bukan null) sebelum digabung
+      $rawLastYear = ($neracaLalu ?? []) + ($bulananLalu ?? []);
+
+      foreach ($rawLastYear as $key => $value) {
         $dataLastYear[$key . '_lalu'] = $value;
-        unset($dataLastYear[$key]);
       }
     }
-    // dd($dataThisYear, $dataLastYear);
+
     return $dataThisYear + $dataLastYear;
   }
 
-  protected function fromNeraca(int $koperasiId, int $periodeId): array
+  // Ubah return type menjadi ?array
+  protected function fromNeraca(int $koperasiId, int $periodeId): ?array
   {
-    // $rows = Neraca::with('subAkun.akun')
-    //   ->where('koperasi_id', $koperasiId)
-    //   ->where('periode_id', $periodeId)
-    //   ->get();
-
     $rows = Neraca::with('subAkun.akun')
       ->where('koperasi_id', $koperasiId)
       ->where('periode_id', $periodeId)
@@ -47,6 +55,11 @@ class PearlsDataBuilderService
         $q->where('koperasi_id', $koperasiId);
       })
       ->get();
+
+    // JIKA KOSONG, RETURN NULL
+    if ($rows->isEmpty()) {
+      return null;
+    }
 
     $data = [
       'total_aset'      => 0,
@@ -84,35 +97,31 @@ class PearlsDataBuilderService
       $data[$akun->kode] = ($data[$akun->kode] ?? 0) + $nilai;
 
       /* SUB AKUN PER NILAI (KODE + ID) */
-
       $data[$akun->kode . '_' . $row->sub_akun_id] = $nilai;
     }
-    // dd($data);
+
     return $data;
   }
 
-  protected function fromDataBulanan(int $koperasiId, int $periodeId): array
+  // Ubah return type menjadi ?array
+  protected function fromDataBulanan(int $koperasiId, int $periodeId): ?array
   {
     $rows = DataBulananKoperasi::with('dataBulanan')
       ->where('koperasi_id', $koperasiId)
       ->where('periode_id', $periodeId)
       ->get();
-    // dd($rows);
+
+    // JIKA KOSONG, RETURN NULL
+    if ($rows->isEmpty()) {
+      return null;
+    }
+
     $data = $rows->mapWithKeys(function ($row) {
       return [
         'data_bulanan_' . $row->data_bulanan_id => (int) $row->nilai,
       ];
     })->toArray();
 
-
-    // $nama = ['kelalaian_kurang_12', 'kelalaian_lebih_12', 'total_anggota', 'tesa', 'tes'];
-    // $index = 0;
-    // foreach ($rows as $row) {
-    //   $data[$nama[$index]] = ($data[$nama[$index]] ?? 0) + $row->nilai;
-    //   $index++;
-    // }
-
-    // dd($data);
     return $data;
   }
 }

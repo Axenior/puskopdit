@@ -15,10 +15,10 @@ class PeriodeController extends Controller
         $periode = Periode::when($selectedTahun, function ($q) use ($selectedTahun) {
             $q->where('tahun', $selectedTahun);
         })
-            ->orderBy('tahun', 'desc')   // tahun terbaru dulu
-            ->orderBy('bulan', 'desc')   // bulan terbaru dulu
+            ->orderBy('tahun', 'desc')
+            ->orderBy('bulan', 'desc')
             ->paginate(12)
-            ->withQueryString();         // agar filter & page tidak hilang
+            ->withQueryString();
 
         $tahunList = Periode::select('tahun')
             ->distinct()

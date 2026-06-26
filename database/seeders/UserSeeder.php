@@ -10,19 +10,39 @@ class UserSeeder extends Seeder
 {
   public function run()
   {
-
     User::insert([
-      'name' => "Admin",
-      'email' => "admin@gmail.com",
-      'password' => bcrypt("admin123"),
+      'name' => "Manajer",
+      'email' => "manajer@gmail.com",
+      'password' => bcrypt("password"),
       'role' => 'admin',
     ]);
 
     User::insert([
       'name' => "Staf",
       'email' => "staf@gmail.com",
-      'password' => bcrypt("staf123"),
+      'password' => bcrypt("password"),
       'role' => 'staf',
+    ]);
+
+    User::insert([
+      'name' => "Karya Jasa",
+      'email' => "karyajasa@koperasi.id",
+      'password' => bcrypt("password"),
+      'role' => 'anggota',
+    ]);
+
+    User::insert([
+      'name' => "Sejahtera",
+      'email' => "sejahtera@koperasi.id",
+      'password' => bcrypt("password"),
+      'role' => 'anggota',
+    ]);
+
+    User::insert([
+      'name' => "Bersama",
+      'email' => "bersama@koperasi.id",
+      'password' => bcrypt("password"),
+      'role' => 'anggota',
     ]);
   }
 }

@@ -197,91 +197,113 @@ class IndikatorSeeder extends Seeder
             ],
 
             // A2
-            // [
-            //     'kode' => 'A2',
-            //     'tujuan' => 'Mengukur persentase total aset tidak menghasilkan terhadap total aset',
-            //     'deskripsi' => [
-            //         'pembilang' => "Total Aset Tidak Menghasilkan",
-            //         'penyebut' => 'Total Aset',
-            //     ],
-            //     'formula' => [
-            //         "pembilang" => [
-            //             "operator" => "+",
-            //             "nilai" => [
-            //                 ["akun" => "data_bulanan_2"],
-            //                 ["akun" => "data_bulanan_1"]
-            //             ],
-            //         ],
-            //         "penyebut" => ["akun" => "150"]
-            //     ],
-            //     'target' => '<= 5%',
-            // ],
+            [
+                'kode' => 'A2',
+                'tujuan' => 'Mengukur persentase total aset tidak menghasilkan terhadap total aset',
+                'deskripsi' => [
+                    'pembilang' => "Total Aset Tidak Menghasilkan",
+                    'penyebut' => 'Total Aset',
+                ],
+                'formula' => [
+                    'pembilang' => [
+                        'operator' => '-',
+                        'nilai' => [
+                            [
+                                'operator' => '+',
+                                'nilai' => [
+                                    ['akun' => 'total_aset_tetap'],
+                                    ['akun' => '200'],
+                                    ['akun' => '100_1'],
+                                ]
+                            ],
+                            ['akun' => 'data_bulanan_6'],
+                        ]
+                    ],
+                    'penyebut' => [
+                        'akun' => 'total_aset'
+                    ],
+                ],
+                'target' => '<= 5%',
+            ],
 
             // A3
-            // [
-            //     'kode' => 'A3',
-            //     'tujuan' => 'Mengukur persentase total aset tidak menghasilkan terhadap cadangan dan hutang tak berbiaya',
-            //     'deskripsi' => [
-            //         'pembilang' => "Total Cadangan + Hutang Tak Berbiaya",
-            //         'penyebut' => 'Total Aset Tidak Menghasilkan',
-            //     ],
-            //     'formula' => [
-            //         "pembilang" => [
-            //             "operator" => "+",
-            //             "nilai" => [
-            //                 ["akun" => "data_bulanan_2"],
-            //                 ["akun" => "data_bulanan_1"]
-            //             ],
-            //         ],
-            //         "penyebut" => ["akun" => "150"]
-            //     ],
-            //     'target' => '>= 100%',
-            // ],
+            [
+                'kode' => 'A3',
+                'tujuan' => 'Mengukur persentase total aset tidak menghasilkan terhadap cadangan dan hutang tak berbiaya',
+                'deskripsi' => [
+                    'pembilang' => "Total Cadangan + Hutang Tak Berbiaya",
+                    'penyebut' => 'Total Aset Tidak Menghasilkan',
+                ],
+                'formula' => [
+                    'pembilang' => [
+                        'operator' => '+',
+                        'nilai' => [
+                            ['akun' => '402'],
+                            ['akun' => '401'],
+                            ['akun' => '501'],
+                            ['akun' => '530_66'],
+                            ['akun' => '403'],
+                            ['akun' => '510'],
+                            ['akun' => '404_53'],
+                            ['akun' => 'data_bulanan_7'],
+                        ],
+                    ],
+                    'penyebut' => [
+                        'operator' => '-',
+                        'nilai' => [
+                            [
+                                'operator' => '+',
+                                'nilai' => [
+                                    ['akun' => 'total_aset_tetap'],
+                                    ['akun' => '200'],
+                                    ['akun' => '100_1'],
+                                ],
+                            ],
+                            ['akun' => 'data_bulanan_6'],
+                        ],
+                    ],
+                ],
+                'target' => '>= 100%',
+            ],
 
             // R5
-            // [
-            //     'kode' => 'R5',
-            //     'tujuan' => 'Mengukur persentase biaya bunga simpanan non saham terhadap saham non saham rata - rata',
-            //     'deskripsi' => [
-            //         'pembilang' => 'Biaya Bunga Simpanan Non Saham',
-            //         'penyebut' => 'Saham Non Saham Rata - Rata',
-            //     ],
-            //     'formula' => [
-            //         "pembilang" => [
-            //             "operator" => "*",
-            //             "nilai" => [
-            //                 ["akun" => "530_66"],
-            //                 ["persen" => 0.15]
-            //             ]
-            //         ],
-            //         "penyebut" => [
-            //             "operator" => "/",
-            //             "nilai" => [
-            //                 [
-            //                     "operator" => "+",
-            //                     "nilai" => [
-            //                         [
-            //                             "operator" => "+",
-            //                             "nilai" => [
-            //                                 ["akun" => "501"],
-            //                                 ["akun" => "502"]
-            //                             ]
-            //                         ],
-            //                         [
-            //                             "operator" => "+",
-            //                             "nilai" => [
-            //                                 ["akun" => "501_lalu"],
-            //                                 ["akun" => "502_lalu"]
-            //                             ]
-            //                         ]
-            //                     ]
-            //                 ],
-            //                 ["persen" => 2]
-            //             ]
-            //         ]
-            //     ],
-            //     'target' => '> Inflasi',
-            // ],
+            [
+                'kode' => 'R5',
+                'tujuan' => 'Mengukur persentase biaya bunga simpanan non saham terhadap saham non saham rata - rata',
+                'deskripsi' => [
+                    'pembilang' => 'Biaya Bunga Simpanan Non Saham',
+                    'penyebut' => 'Saham Non Saham Rata - Rata',
+                ],
+                'formula' => [
+                    'pembilang' => [
+                        'akun' => 'data_bulanan_4',
+                    ],
+                    'penyebut' => [
+                        'operator' => '/',
+                        'nilai' => [
+                            [
+                                'operator' => '+',
+                                'nilai' => [
+                                    ['akun' => '410_56'],
+                                    ['akun' => '404_55'],
+                                    ['akun' => '510_62'],
+                                    ['akun' => '404_53'],
+                                    ['akun' => '403_51'],
+                                    ['akun' => 'data_bulanan_8'],
+                                    ['akun' => '410_56_lalu'],
+                                    ['akun' => '404_55_lalu'],
+                                    ['akun' => '510_62_lalu'],
+                                    ['akun' => '404_53_lalu'],
+                                    ['akun' => '403_51_lalu'],
+                                    ['akun' => 'data_bulanan_8_lalu'],
+                                ],
+                            ],
+                            ['persen' => 2],
+                        ],
+                    ],
+                ],
+                'target' => '> Inflasi',
+            ],
 
             // R7
             [

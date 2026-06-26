@@ -20,6 +20,7 @@ class KoperasiSeeder extends Seeder
                 'kontak' => '021-12345678',
                 'email' => 'karyajasa@koperasi.id',
                 'badan_hukum' => '0037/BH/KOPERINDAG/III/2005',
+                'id_user' => 3,
             ],
             [
                 'nama' => 'Koperasi Kredit Sejahtera',
@@ -27,6 +28,7 @@ class KoperasiSeeder extends Seeder
                 'kontak' => '022-87654321',
                 'email' => 'sejahtera@koperasi.id',
                 'badan_hukum' => '0042/BH/KOPERINDAG/IV/2005',
+                'id_user' => 4,
             ],
             [
                 'nama' => 'Koperasi Kredit Bersama',
@@ -34,6 +36,7 @@ class KoperasiSeeder extends Seeder
                 'kontak' => '031-56789012',
                 'email' => 'bersama@koperasi.id',
                 'badan_hukum' => '0021/BH/KOPERINDAG/I/2005',
+                'id_user' => 5,
             ],
             // [
             //     'nama' => 'Koperasi Kredit Rakyat',

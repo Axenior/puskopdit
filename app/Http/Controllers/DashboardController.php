@@ -64,8 +64,8 @@ class DashboardController extends Controller
       }
 
       $data['historyLaporan'] = $historyLaporan;
-      $data['totalKoperasi'] = 0; // Tidak perlu ditampilkan
-      $data['statusKepatuhan'] = []; // Tidak perlu ditampilkan
+      $data['totalKoperasi'] = 0;
+      $data['statusKepatuhan'] = [];
     }
 
     // ================= LOGIKA ADMIN / STAF =================

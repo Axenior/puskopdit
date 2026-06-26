@@ -11,9 +11,6 @@ use Inertia\Inertia;
 
 class PenggunaController extends Controller
 {
-    /**
-     * Tampilkan daftar pengguna
-     */
     public function index()
     {
         return Inertia::render('Pengguna/Index', [
@@ -23,9 +20,6 @@ class PenggunaController extends Controller
         ]);
     }
 
-    /**
-     * Tampilkan form tambah pengguna
-     */
     public function create()
     {
         return Inertia::render('Pengguna/Create', [
@@ -36,9 +30,6 @@ class PenggunaController extends Controller
         ]);
     }
 
-    /**
-     * Simpan pengguna baru
-     */
     public function store(Request $request)
     {
         $request->validate([

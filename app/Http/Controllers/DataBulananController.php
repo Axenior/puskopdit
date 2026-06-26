@@ -15,7 +15,6 @@ class DataBulananController extends Controller
     public function index(Request $request)
     {
         // Ambil periode yang dipilih atau default ke periode terakhir
-        // $periodeId = $request->query('periode_id') ?? Periode::latest()->first()->id;
 
         $tahun = Periode::select('tahun')->distinct()->get();;
         $periodeTerakhir = Periode::orderBy('tahun', 'desc')
@@ -42,8 +41,6 @@ class DataBulananController extends Controller
         $user = Auth::user();
 
         if ($user->role === 'anggota') {
-            // Karena tabel 'koperasi' memiliki kolom 'user_id'
-            // Kita cari koperasi yang id_user-nya sama dengan ID user yang sedang login
             $koperasi->where('id_user', $user->id);
         }
 
@@ -70,7 +67,6 @@ class DataBulananController extends Controller
         $periode = Periode::find($periode_id);
 
         $dataBulanan = DataBulanan::get();
-        // dd($subAkun[0]->akun->kategori);
 
         $namaBulan = [
             1 => 'Januari',
@@ -122,12 +118,7 @@ class DataBulananController extends Controller
             ]);
         }
 
-        return redirect()->route('data_bulanan.index')->with('success', 'Neraca berhasil disimpan!');
-    }
-
-    public function show($id)
-    {
-        //
+        return redirect()->route('data_bulanan.index')->with('success', 'Data Bulanan berhasil disimpan!');
     }
 
     public function edit($koperasiId, $periodeId)
@@ -173,26 +164,13 @@ class DataBulananController extends Controller
             'periode_id'  => $periodeId,
             'data'        => $data,
             'dataBulanan' => $dataBulanan,
-            // 'subAkunAssetLancar' => $subAkunAssetLancar,
-            // 'subAkunAssetTidakLancar' => $subAkunAssetTidakLancar,
-            // 'subAkunAssetTetap' => $subAkunAssetTetap,
-            // 'subAkunKewajibanJangkaPendek' => $subAkunKewajibanJangkaPendek,
-            // 'subAkunKewajibanJangkaPanjang' => $subAkunKewajibanJangkaPanjang,
-            // 'subAkunEkuitas' => $subAkunEkuitas,
         ]);
     }
 
     public function update(Request $request, $koperasiId, $periodeId)
     {
         // // Validasi: semua field numeric dengan key ID sub akun
-        $dataBulanan = DataBulanan::pluck('id'); // contoh: [1,2,3,...]
-
-        // $rules = [];
-        // foreach ($subAkun as $id) {
-        //     $rules[$id] = 'required|numeric';
-        // }
-
-        // $request->validate($rules);
+        $dataBulanan = DataBulanan::pluck('id');
 
         // Update semua sub akun
         foreach ($dataBulanan as $dataBulananId) {

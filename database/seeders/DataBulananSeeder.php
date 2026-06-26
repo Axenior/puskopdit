@@ -33,5 +33,17 @@ class DataBulananSeeder extends Seeder
         DataBulanan::insert([
             'nama' => "Biaya Operasional",
         ]);
+
+        DataBulanan::insert([
+            'nama' => "Penyertaan Produktif",
+        ]);
+
+        DataBulanan::insert([
+            'nama' => "Kewajiban Lancar Non-Bunga Lainnya",
+        ]);
+
+        DataBulanan::insert([
+            'nama' => "Dana Titipan & Administrasi",
+        ]);
     }
 }

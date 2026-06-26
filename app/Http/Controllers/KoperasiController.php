@@ -26,8 +26,6 @@ class KoperasiController extends Controller
     $user = Auth::user();
 
     if ($user->role === 'anggota') {
-      // Karena tabel 'koperasi' memiliki kolom 'user_id'
-      // Kita cari koperasi yang id_user-nya sama dengan ID user yang sedang login
       $query->where('id_user', $user->id);
     }
 
